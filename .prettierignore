@@ -1,0 +1,9 @@
+dist/
+package-lock.json
+backend/.venv/
+backend/.venv-*/
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/.mypy_cache/
+backend/htmlcov/
+backend/weights/deployment_config.json

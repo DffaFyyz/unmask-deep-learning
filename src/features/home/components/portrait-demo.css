@@ -1,0 +1,155 @@
+.portrait-demo {
+  --portrait-duration: 9.6s;
+}
+
+.portrait-track {
+  opacity: 0;
+}
+
+.portrait-face {
+  opacity: 1;
+}
+
+.portrait-mask {
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.62);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-track,
+  .portrait-stage {
+    animation-duration: var(--portrait-duration);
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+
+  .portrait-demo[data-playing="true"] :is(.portrait-track, .portrait-stage) {
+    animation-play-state: running;
+  }
+
+  .portrait-face {
+    animation-name: portrait-face;
+  }
+
+  .portrait-mask {
+    animation-name: portrait-mask;
+  }
+
+  .portrait-matte {
+    animation-name: portrait-matte;
+  }
+
+  .portrait-extraction {
+    animation-name: portrait-extraction;
+    animation-timing-function: var(--motion-ease);
+  }
+
+  .portrait-stage-source {
+    animation-name: portrait-stage-source;
+  }
+
+  .portrait-stage-face {
+    animation-name: portrait-stage-face;
+  }
+
+  .portrait-stage-input {
+    animation-name: portrait-stage-input;
+  }
+}
+
+@keyframes portrait-face {
+  0%,
+  13%,
+  44%,
+  100% {
+    opacity: 0;
+  }
+  20%,
+  36% {
+    opacity: 1;
+  }
+}
+
+@keyframes portrait-mask {
+  0%,
+  28%,
+  52%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  43% {
+    opacity: 1;
+  }
+}
+
+@keyframes portrait-matte {
+  0%,
+  43%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  58%,
+  79% {
+    opacity: 1;
+  }
+}
+
+@keyframes portrait-extraction {
+  0%,
+  40%,
+  91%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  43% {
+    opacity: 1;
+    transform: none;
+  }
+  58%,
+  79% {
+    opacity: 1;
+    transform: translate(var(--extract-x), var(--extract-y))
+      scale(var(--extract-scale));
+  }
+}
+
+@keyframes portrait-stage-source {
+  0%,
+  13%,
+  92%,
+  100% {
+    color: var(--primary);
+  }
+  20%,
+  84% {
+    color: var(--muted-foreground);
+  }
+}
+
+@keyframes portrait-stage-face {
+  0%,
+  13%,
+  55%,
+  100% {
+    color: var(--muted-foreground);
+  }
+  20%,
+  49% {
+    color: var(--primary);
+  }
+}
+
+@keyframes portrait-stage-input {
+  0%,
+  49%,
+  92%,
+  100% {
+    color: var(--muted-foreground);
+  }
+  55%,
+  84% {
+    color: var(--primary);
+  }
+}

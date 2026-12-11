@@ -1,0 +1,451 @@
+.evaluation-cover {
+  display: grid;
+  align-items: end;
+  gap: 1.75rem;
+  padding-block-end: clamp(2rem, 5vw, 4rem);
+}
+
+.evaluation-cover-index {
+  border-inline-start: 1px solid var(--primary);
+  padding-inline-start: 1rem;
+}
+
+.evaluation-section {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+
+.evaluation-section-label {
+  margin-block-end: 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.evaluation-section-label span {
+  margin-inline-end: 0.4rem;
+  color: var(--primary);
+  font: 0.75rem var(--font-mono);
+}
+
+.evaluation-body > p,
+.evaluation-body > div:not(.evaluation-result) > p,
+.evaluation-finding > p {
+  max-inline-size: 68ch;
+}
+
+.evaluation-body > h3 + p {
+  margin-block-start: 0.65rem;
+}
+
+.evaluation-result {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.evaluation-result-primary {
+  border-inline-start: 2px solid var(--primary);
+  padding-inline-start: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.evaluation-result-number {
+  margin-block: 0.2rem 0.35rem;
+  color: var(--primary);
+  font: 600 clamp(3rem, 8vw, 6rem) / 0.98 var(--font-display);
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.evaluation-meta,
+.evaluation-number {
+  font: 0.75rem/1.5 var(--font-mono);
+}
+
+.evaluation-meta {
+  color: var(--muted-foreground);
+}
+
+.evaluation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-block-end: 1rem;
+}
+
+.evaluation-select {
+  display: grid;
+  gap: 0.3rem;
+  max-inline-size: 100%;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.evaluation-select select {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  padding-inline: 0.65rem 1rem;
+  font-size: 0.875rem;
+}
+
+.evaluation-controls > [role="group"] {
+  margin: 0;
+}
+
+.evaluation-text-button {
+  min-block-size: 2.75rem;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.evaluation-text-button:hover {
+  color: var(--foreground);
+}
+
+.evaluation-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.evaluation-toggles legend {
+  color: var(--muted-foreground);
+}
+
+.evaluation-toggles label {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.35rem;
+  cursor: pointer;
+}
+
+.evaluation-report input {
+  accent-color: var(--primary);
+}
+
+.evaluation-report input[type="range"] {
+  cursor: pointer;
+}
+
+.evaluation-plot {
+  position: relative;
+}
+
+.evaluation-plot svg {
+  display: block;
+}
+
+.evaluation-tooltip {
+  position: absolute;
+  inset: 2rem 1rem auto auto;
+  pointer-events: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--background);
+  padding: 0.45rem 0.65rem;
+  color: var(--foreground);
+  font: 0.72rem/1.5 var(--font-mono);
+}
+
+.evaluation-tooltip[data-align="start"] {
+  inset-inline: 3rem auto;
+}
+
+.evaluation-plot text {
+  fill: var(--muted-foreground);
+  font: 11px var(--font-mono);
+}
+
+.evaluation-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-block: 0.55rem 0.85rem;
+  font-size: 0.8125rem;
+}
+
+.evaluation-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.evaluation-inspector {
+  border-radius: var(--radius);
+  background: var(--background);
+  padding: 0.8rem 1rem;
+  font-size: 0.875rem;
+}
+
+.evaluation-figure-stack > .journal-note {
+  margin-block-start: 0.75rem;
+}
+
+.evaluation-body > .evaluation-figure-stack,
+.evaluation-body > .evaluation-figure-stack + * {
+  margin-block-start: var(--journal-figure-gap);
+}
+
+.evaluation-inspector input[type="range"] {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+}
+
+.evaluation-inspector .evaluation-readout {
+  margin-block-start: 0.6rem;
+}
+
+.evaluation-readout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.evaluation-readout dt {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.evaluation-readout dd {
+  font: 0.95rem/1.6 var(--font-mono);
+}
+
+.evaluation-result-metrics dd {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+}
+
+.evaluation-bars {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.evaluation-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-block-end: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.evaluation-bar-label small {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  color: var(--muted-foreground);
+  font: 0.73rem var(--font-mono);
+}
+
+.evaluation-bar-label small.text-primary {
+  color: var(--primary);
+}
+
+.evaluation-track {
+  block-size: 0.35rem;
+  border-radius: 999px;
+  background: var(--secondary);
+}
+
+.evaluation-track span {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+}
+
+.evaluation-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-block: 0.4rem 0.7rem;
+  color: var(--muted-foreground);
+  font: 0.72rem var(--font-mono);
+}
+
+.evaluation-table {
+  font-size: 0.8125rem;
+}
+
+.evaluation-table tbody th {
+  font-weight: 500;
+}
+
+.evaluation-table :is(td, th:not(:first-child)) {
+  overflow-wrap: normal;
+}
+
+.evaluation-table tbody td {
+  font-family: var(--font-mono);
+}
+
+.evaluation-table-wide {
+  min-inline-size: 40rem;
+}
+
+.evaluation-protocol {
+  display: grid;
+  gap: 1rem;
+  counter-reset: report-step;
+}
+
+.evaluation-protocol li {
+  counter-increment: report-step;
+  position: relative;
+  padding-inline-start: 2.2rem;
+}
+
+.evaluation-protocol li::before {
+  content: counter(report-step, decimal-leading-zero);
+  position: absolute;
+  inset: 0.35rem auto auto 0;
+  color: var(--primary);
+  font: 0.72rem var(--font-mono);
+}
+
+.evaluation-protocol p {
+  margin-block-start: 0.2rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.evaluation-pair-track {
+  position: relative;
+  block-size: 1.05rem;
+  margin-inline: 0.4rem;
+  background: linear-gradient(var(--border), var(--border)) center / 100% 1px
+    no-repeat;
+}
+
+.evaluation-pair-line,
+.evaluation-pair-dot,
+.evaluation-pair-diamond {
+  position: absolute;
+  inset-block-start: 50%;
+  background: currentColor;
+}
+
+.evaluation-pair-line {
+  block-size: 2px;
+}
+
+.evaluation-pair-dot {
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  translate: -50% -50%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.evaluation-pair-diamond {
+  inline-size: 0.38rem;
+  block-size: 0.38rem;
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.evaluation-matrix-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.evaluation-matrix {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-spacing: 0.28rem;
+  border-collapse: separate;
+  font-size: 0.75rem;
+}
+
+.evaluation-matrix caption {
+  text-align: start;
+  color: var(--muted-foreground);
+}
+
+.evaluation-matrix tbody th {
+  inline-size: 4rem;
+  text-align: start;
+}
+
+.evaluation-matrix thead td {
+  inline-size: 3.2rem;
+}
+
+.evaluation-matrix button {
+  display: grid;
+  place-content: center;
+  gap: 0.15rem;
+  inline-size: 100%;
+  min-block-size: 5rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--background), var(--success) 10%);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.evaluation-matrix button[data-error="true"] {
+  background: color-mix(in srgb, var(--background), var(--destructive) 10%);
+}
+
+.evaluation-matrix button[data-active="true"] {
+  border-color: var(--primary);
+}
+
+.evaluation-matrix button span {
+  font: 1.15rem var(--font-mono);
+}
+
+.evaluation-finding {
+  border-inline-start: 2px solid var(--primary);
+  padding-inline-start: clamp(0.85rem, 2vw, 1.5rem);
+}
+
+.evaluation-finding p,
+.evaluation-findings p,
+.evaluation-errors > * + * {
+  margin-block-start: 0.85rem;
+}
+
+.evaluation-findings ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+
+.evaluation-findings li {
+  max-inline-size: 68ch;
+  margin-block-start: 0.6rem;
+}
+
+.evaluation-curve-loading {
+  min-block-size: 32rem;
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 42rem) {
+  .evaluation-cover {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .evaluation-result {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .evaluation-matrix-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .evaluation-protocol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

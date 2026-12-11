@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "experiment": "E3",
+  "approved_config_sha256": "a5397c17548d1f586e31e443f81aff5c969dc55a52e33289da668ef5516a20a4",
+  "artifacts": [
+    {
+      "id": "e3_weights",
+      "filename": "efficientnet_b0_e3_state_dict.pt",
+      "purpose": "Inference-only EfficientNet-B0 classifier state dictionary",
+      "version": "E3 Stage 2 epoch 6",
+      "bytes": 16329455,
+      "sha256": "2c8d6a3a9a14eaff0ffdb5ce34cb0b83b740a7ecada0b2301099ce85866d31fa",
+      "source": "result/model-evaluation/phase_b/deployment/efficientnet_b0_e3_state_dict.pt",
+      "checksum_source": "Notebook 09 Phase B evaluation_artifacts.json and deployment_config.json"
+    },
+    {
+      "id": "yunet",
+      "filename": "face_detection_yunet_2023mar.onnx",
+      "purpose": "YuNet CPU face detector used for the research crops",
+      "version": "2023mar at 39a1451d0f9b23fc4ebaed06a277127efa0374d0",
+      "bytes": 232589,
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "source": "https://huggingface.co/opencv/opencv_zoo/resolve/39a1451d0f9b23fc4ebaed06a277127efa0374d0/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "checksum_source": "Notebook 03 pin, saved preprocessing checkpoint and Notebook 09 deployment_config.json"
+    },
+    {
+      "id": "deployment_config",
+      "filename": "deployment_config.json",
+      "purpose": "Original scientific settings and artifact provenance for E3",
+      "version": "Notebook 09 Phase B",
+      "bytes": 15653,
+      "sha256": "7a6eae223e098696d2b29f3bb7142f3c9d86817a25214f501fa3763059698e32",
+      "source": "result/model-evaluation/phase_b/deployment/deployment_config.json",
+      "checksum_source": "Notebook 09 Phase B evaluation_artifacts.json"
+    }
+  ]
+}
