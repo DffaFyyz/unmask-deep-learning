@@ -8,6 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict, SettingsError
 
 from app.ml.artifacts import DEFAULT_ARTIFACT_DIR
 from app.ml.image_decode import DEFAULT_MAX_IMAGE_PIXELS
+from app.ml.inference import InferenceDevice
 
 from .logging import logger
 
@@ -28,6 +29,7 @@ class Settings(BaseSettings):
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     artifact_dir: Path = DEFAULT_ARTIFACT_DIR
     max_image_pixels: PositiveInt = DEFAULT_MAX_IMAGE_PIXELS
+    inference_device: InferenceDevice = "cpu"
 
     @field_validator("cors_origins", mode="before")
     @classmethod

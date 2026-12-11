@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.ml.artifacts import ArtifactError, verify_artifacts
+from app.ml.inference import InferenceService, ModelUnavailable
 from app.ml.preprocessing import FacePreprocessor
 from app.ml.preprocessing_errors import PreprocessingError
 
@@ -18,6 +19,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.inference_ready = False
     app.state.deployment_artifacts = None
     app.state.face_preprocessor = None
+    app.state.inference_service = None
     try:
         artifacts = verify_artifacts(settings.artifact_dir)
     except ArtifactError as exc:
@@ -31,7 +33,20 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         except PreprocessingError as exc:
             logger.warning("YuNet initialization failed (%s)", exc.error.code)
         else:
-            logger.info("YuNet initialized; EfficientNet-B0 inference is not available")
+            try:
+                inference = InferenceService.from_artifacts(
+                    artifacts, settings.inference_device
+                )
+                inference.warm_up()
+            except ModelUnavailable as exc:
+                logger.warning("Inference initialization failed: %s", exc.error.message)
+            else:
+                app.state.inference_service = inference
+                app.state.inference_ready = True
+                logger.info(
+                    "YuNet and EfficientNet-B0 E3 initialized (%s)",
+                    settings.inference_device,
+                )
     logger.info(
         "%s %s started (environment=%s)", APP_NAME, APP_VERSION, settings.environment
     )
@@ -39,6 +54,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
     finally:
         app.state.inference_ready = False
+        app.state.inference_service = None
         app.state.face_preprocessor = None
         app.state.deployment_artifacts = None
         logger.info("%s stopped", APP_NAME)

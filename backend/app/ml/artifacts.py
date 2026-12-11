@@ -93,6 +93,17 @@ def sha256_file(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def read_verified_bytes(path: Path, expected_sha256: str) -> bytes:
+    """Return the same bytes that were hashed, before a model parser sees them."""
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        raise ArtifactError(f"Cannot read model artifact {path}.") from exc
+    if hashlib.sha256(data).hexdigest() != expected_sha256:
+        raise ArtifactError(f"SHA-256 mismatch at {path}.")
+    return data
+
+
 def verify_file(path: Path, artifact: Artifact) -> None:
     try:
         if not path.is_file():

@@ -1,6 +1,6 @@
 import logging
 from pathlib import Path
-from unittest.mock import patch, sentinel
+from unittest.mock import Mock, patch, sentinel
 
 import pytest
 from fastapi import FastAPI, HTTPException
@@ -10,6 +10,7 @@ from app import main
 from app.core.config import Settings
 from app.core.exceptions import ApplicationError
 from app.ml.artifacts import ArtifactManifest, VerifiedArtifacts, provision_artifacts
+from app.ml.inference import InferenceService, ModelUnavailable
 from app.ml.preprocessing import FacePreprocessor
 from app.schemas.health import HealthResponse
 
@@ -56,29 +57,46 @@ def test_missing_endpoint_has_structured_error() -> None:
     }
 
 
-def test_startup_verifies_files_without_marking_inference_ready(
-    tmp_path: Path, research_files: tuple[Path, ArtifactManifest]
+@pytest.mark.parametrize("warm_up_fails", [False, True])
+def test_readiness_requires_successful_warm_up(
+    tmp_path: Path, research_files: tuple[Path, ArtifactManifest], warm_up_fails: bool
 ) -> None:
     research, _manifest = research_files
     directory = tmp_path / "bundle"
     provision_artifacts(directory, research, research / "detector.onnx")
     settings = Settings(environment="test", artifact_dir=directory)
     api = main.create_api(settings)
-    with patch.object(
-        FacePreprocessor, "from_artifacts", return_value=sentinel.preprocessor
-    ) as initialize:
+    inference = Mock(spec=InferenceService)
+    if warm_up_fails:
+        inference.warm_up.side_effect = ModelUnavailable(
+            "EfficientNet-B0 warm-up failed."
+        )
+    with (
+        patch.object(
+            FacePreprocessor, "from_artifacts", return_value=sentinel.preprocessor
+        ) as initialize,
+        patch.object(
+            InferenceService, "from_artifacts", return_value=inference
+        ) as load,
+    ):
         with TestClient(api) as client:
             assert isinstance(api.state.deployment_artifacts, VerifiedArtifacts)
             assert api.state.face_preprocessor is sentinel.preprocessor
             for _ in range(2):
                 response = client.get(HEALTH_URL)
                 assert response.status_code == 200
-                assert response.json()["inference_ready"] is False
+                assert response.json()["inference_ready"] is not warm_up_fails
+            assert api.state.inference_service is (None if warm_up_fails else inference)
             initialize.assert_called_once_with(
                 api.state.deployment_artifacts, settings.max_image_pixels
             )
+            load.assert_called_once_with(
+                api.state.deployment_artifacts, settings.inference_device
+            )
+            inference.warm_up.assert_called_once_with()
     assert api.state.deployment_artifacts is None
     assert api.state.face_preprocessor is None
+    assert api.state.inference_service is None
 
 
 @pytest.mark.parametrize("missing", [True, False])
@@ -95,11 +113,13 @@ def test_invalid_detector_never_reaches_initialization(
     api = main.create_api(Settings(artifact_dir=directory))
     with (
         patch.object(FacePreprocessor, "from_artifacts") as initialize,
+        patch.object(InferenceService, "from_artifacts") as load,
         TestClient(api) as client,
     ):
         assert api.state.face_preprocessor is None
         assert client.get(HEALTH_URL).json()["inference_ready"] is False
         initialize.assert_not_called()
+        load.assert_not_called()
 
 
 def test_invalid_onnx_keeps_api_live(

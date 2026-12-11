@@ -1,4 +1,3 @@
-import hashlib
 from dataclasses import dataclass
 from threading import Lock
 from typing import Protocol
@@ -6,7 +5,7 @@ from typing import Protocol
 import cv2
 import numpy as np
 
-from .artifacts import VerifiedArtifacts
+from .artifacts import ArtifactError, VerifiedArtifacts, read_verified_bytes
 from .image_decode import RGBArray
 from .preprocessing_errors import PreprocessingError
 from .scientific_config import FacePreprocessing
@@ -52,9 +51,7 @@ class YuNetDetector:
         config = artifacts.config.face_preprocessing
         try:
             # Read once and verify the exact bytes passed to OpenCV's ONNX buffer overload.
-            model = artifacts.yunet.read_bytes()
-            if hashlib.sha256(model).hexdigest() != config.sha256:
-                raise PreprocessingError("MODEL_UNAVAILABLE")
+            model = read_verified_bytes(artifacts.yunet, config.sha256)
             detector = cv2.FaceDetectorYN.create(
                 "onnx",
                 np.frombuffer(model, dtype=np.uint8),
@@ -66,7 +63,7 @@ class YuNetDetector:
                 cv2.dnn.DNN_BACKEND_OPENCV,
                 cv2.dnn.DNN_TARGET_CPU,
             )
-        except (OSError, cv2.error):
+        except (ArtifactError, cv2.error):
             raise PreprocessingError("MODEL_UNAVAILABLE") from None
         return cls(detector, config)
 
